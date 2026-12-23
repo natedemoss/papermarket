@@ -4,7 +4,7 @@ PaperMarket runs at <https://www.natedemoss.dev/papermarket>.
 
 | Piece | Service | Notes |
 |---|---|---|
-| Frontend | Vercel project `papermarket-web` | built to `/papermarket/` |
+| Frontend | Vercel project `papermarket` (domain `papermarket-web.vercel.app`) | built to `/papermarket/` |
 | API | A function in the same project | `apps/web/api/index.js` serves the Express app |
 | Postgres | Neon free plan | 1 GB storage, 100 compute-hours/month, suspends when idle |
 | `/papermarket` path | `vercel.json` in the `natedemoss.github.io` repo | rewrites to `papermarket-web.vercel.app/papermarket` |
@@ -36,7 +36,7 @@ The market sync needs the admin user to exist. Run `npm run db:setup` again afte
 
 ### 2. Vercel environment variables
 
-In the `papermarket-web` project (Root Directory `apps/web`), set these for Production:
+In the `papermarket` project (Root Directory `apps/web`), set these for Production:
 
 | Variable | Value |
 |---|---|
