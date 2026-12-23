@@ -4,6 +4,7 @@ import { TradeService } from '../services/trades'
 import { asyncHandler } from '../middleware/errorHandler'
 import { authenticate } from '../middleware/auth'
 import { validateRequest } from '../middleware/validateRequest'
+import { ensureFreshMarkets } from '../services/marketFreshness'
 import { placeTradeSchema } from '../types/schemas'
 
 export function registerTradeRoutes(prisma: PrismaClient) {
@@ -15,6 +16,7 @@ export function registerTradeRoutes(prisma: PrismaClient) {
         '/',
         authenticate as any,
         validateRequest(placeTradeSchema),
+        ensureFreshMarkets(prisma),
         asyncHandler(async (req: Request, res: Response) => {
             try {
                 const result = await tradeService.place(req.user!.id, req.body)

@@ -1,53 +1,68 @@
 # Hosting for $0/month
 
-Railway was billing for an always-on service plus Postgres. This setup replaces it with free tiers that hold up fine at PaperMarket's scale:
+PaperMarket runs at <https://www.natedemoss.dev/papermarket>.
 
-| Piece | Service | Cost | Notes |
-|---|---|---|---|
-| Frontend | Vercel (unchanged) | $0 | already deployed |
-| API | Render free web service | $0 | 750 instance-hours/mo, sleeps after 15 min idle |
-| Postgres | Neon free tier | $0 | 0.5 GB, never expires, auto-suspends when idle |
-| Keep-alive + sync | cron-job.org | $0 | pings the API every 10 min so it never cold-starts |
+| Piece | Service | Notes |
+|---|---|---|
+| Frontend | Vercel project `papermarket-web` | built to `/papermarket/` |
+| API | A function in the same project | `apps/web/api/index.js` serves the Express app |
+| Postgres | Neon free plan | 1 GB storage, 100 compute-hours/month, suspends when idle |
+| `/papermarket` path | `vercel.json` in the `natedemoss.github.io` repo | rewrites to `papermarket-web.vercel.app/papermarket` |
 
-Why not the obvious alternatives:
-- **Render's own free Postgres** expires after 30 days. Neon's doesn't.
-- **Fly.io** killed its free tier; a small app realistically lands at $8+/mo.
-- **Railway** free credit is $1/mo now, which is hours of uptime, not a month.
+There is no always-on server. Viewing markets or placing a trade syncs from Polymarket first if prices are more than 10 minutes old, and a Vercel cron syncs once a day.
 
-## 1. Database: Neon
+## Setup
 
-1. Sign up at [neon.tech](https://neon.tech) (GitHub login works), create a project named `papermarket`.
-2. Copy the connection string (the pooled one is fine), it looks like
-   `postgresql://USER:PASSWORD@ep-xxx.aws.neon.tech/neondb?sslmode=require`.
-3. That's it. The schema gets created on first deploy by `prisma db push` in the start command.
+### 1. Database
 
-## 2. API: Render
+Create a project at [neon.com](https://neon.com) in **AWS US East (N. Virginia)**, which is next to Vercel's default region. Neon gives you two connection strings: **direct** and **pooled** (its host contains `-pooler`).
 
-1. Sign up at [render.com](https://render.com), click **New → Blueprint**, point it at this repo. It reads `render.yaml` and sets up the `papermarket-api` service on the free plan.
-2. In the service's **Environment** tab, fill in the values marked `sync: false`:
-   - `DATABASE_URL` — the Neon string from step 1
-   - `ADMIN_EMAIL` / `ADMIN_PASSWORD` — pick real values, the defaults are public in this repo
-   - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` — only if Google OAuth should work; also add the new Render URL as an authorized redirect in the Google Cloud console
-3. Deploy. The service URL will be something like `https://papermarket-api.onrender.com`.
-4. Sanity check: `https://papermarket-api.onrender.com/health` should return `{"status":"ok"}`.
+Create `apps/api/.env` (ignored by Git) with the **direct** string:
 
-## 3. Point Vercel at the new API
+```
+DATABASE_URL="postgresql://..."
+ADMIN_EMAIL="you@example.com"
+ADMIN_PASSWORD="a strong password"
+```
 
-In the Vercel project settings, set `VITE_API_URL` to `https://papermarket-api.onrender.com/api` and redeploy the frontend.
+Then create the tables and the admin user, from the repo root:
 
-Update the README badge URL (it still points at `papermarket-production.up.railway.app`).
+```bash
+npm install --legacy-peer-deps
+npm run db:setup
+```
 
-## 4. Keep-alive: cron-job.org
+The market sync needs the admin user to exist. Run `npm run db:setup` again after any change to `schema.prisma`; it also resets the admin password to the one in `.env`.
 
-Render free services sleep after 15 minutes without traffic and take ~50s to wake. A free ping every 10 minutes prevents that, and it also keeps the in-process node-cron Polymarket sync running (the sync only fires while the process is awake).
+### 2. Vercel environment variables
 
-1. Sign up at [cron-job.org](https://cron-job.org) (free).
-2. Create a job: URL `https://papermarket-api.onrender.com/health`, schedule **every 10 minutes**.
+In the `papermarket-web` project (Root Directory `apps/web`), set these for Production:
 
-Math check: one service running 24/7 is ~720 instance-hours/month, under Render's 750 free hours.
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | the **pooled** Neon string |
+| `JWT_SECRET`, `JWT_REFRESH_SECRET`, `CRON_SECRET` | three different long random strings |
+| `FRONTEND_URL` | `https://www.natedemoss.dev/papermarket` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | only for Google sign-in |
 
-## Costs and limits to watch
+Generate a random string with:
 
-- Neon free is 0.5 GB storage and 100 compute-hours/mo. The compute hours are plenty because Neon suspends between queries; storage is the one to watch if markets/trades tables grow. Old resolved markets can be pruned if it fills.
-- Render free has no SLA and one concurrent build. Fine here.
-- If the project outgrows this, the cheapest paid step up is Render Starter ($7/mo, no sleeping) and staying on Neon free.
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+`VITE_API_URL` and `VITE_GOOGLE_AUTH_URL` are no longer used and can be deleted.
+
+For Google sign-in, add this authorized redirect URI in the Google Cloud console:
+`https://www.natedemoss.dev/papermarket/api/auth/google/callback`
+
+### 3. Deploy
+
+1. Deploy this repo, then check that `https://papermarket-web.vercel.app/papermarket/api/health` returns `{"status":"ok"}` and that `/papermarket/markets` lists markets.
+2. Deploy the `natedemoss.github.io` repo, which turns on `natedemoss.dev/papermarket`.
+
+## Limits to watch
+
+- Vercel's Hobby plan is for non-commercial use.
+- Neon's free storage is 1 GB. Old markets with no trades can be pruned if it fills.
+- The first visit after a quiet spell is slower while the function and database wake up.

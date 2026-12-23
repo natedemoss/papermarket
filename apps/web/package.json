@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:vercel": "tsc && vite build --base=/papermarket/ --outDir dist/papermarket",
     "preview": "vite preview",
     "lint": "eslint src --ext ts,tsx --max-warnings 0"
   },

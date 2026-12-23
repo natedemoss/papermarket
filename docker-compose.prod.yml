@@ -48,12 +48,8 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-      args:
-        - VITE_API_URL: ${API_URL}/api
     container_name: papermarket-web-prod
     restart: always
-    environment:
-      VITE_API_URL: ${API_URL}/api
     expose:
       - "3000"
     depends_on:

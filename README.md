@@ -1,32 +1,32 @@
 <div align="center">
 
-<img src="https://papermarket-web.vercel.app/favicon.svg" alt="PaperMarket" width="72" />
+<img src="https://www.natedemoss.dev/papermarket/favicon.svg" alt="PaperMarket" width="72" />
 
 <h1>PaperMarket</h1>
 <h1>CURRENTLY DOWN DUE TO BACKEND SERVER COSTS</h1>
 <p>Trade on real-world events with free play money. No risk, pure strategy.</p>
 
 <p>
-  <a href="https://papermarket-web.vercel.app">
-    <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fpapermarket-production.up.railway.app%2Fapi%2Fstats&query=%24.userCount&label=live%20users&color=4ade80&style=flat-square" />
+  <a href="https://www.natedemoss.dev/papermarket">
+    <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwww.natedemoss.dev%2Fpapermarket%2Fapi%2Fstats&query=%24.userCount&label=live%20users&color=4ade80&style=flat-square" />
   </a>
   <img src="https://img.shields.io/badge/data-polymarket-6366f1?style=flat-square" />
   <img src="https://img.shields.io/badge/frontend-vercel-black?style=flat-square&logo=vercel" />
-  <img src="https://img.shields.io/badge/api-railway-7c3aed?style=flat-square" />
+  <img src="https://img.shields.io/badge/database-neon-7c3aed?style=flat-square" />
   <a href="https://github.com/natedemoss/papermarket">
   </a>
 </p>
 
-<a href="https://papermarket-web.vercel.app"><strong>papermarket-web.vercel.app</strong></a>
+<a href="https://www.natedemoss.dev/papermarket"><strong>natedemoss.dev/papermarket</strong></a>
 
 <br /><br />
 
-<img src="https://image.thum.io/get/width/1300/crop/820/https://papermarket-web.vercel.app" alt="PaperMarket" width="100%" />
+<img src="https://image.thum.io/get/width/1300/crop/820/https://www.natedemoss.dev/papermarket" alt="PaperMarket" width="100%" />
 
 <br /><br />
 
-<img src="https://image.thum.io/get/width/1300/crop/820/https://papermarket-web.vercel.app/markets" alt="Markets" width="49%" />
-<img src="https://image.thum.io/get/width/1300/crop/820/https://papermarket-web.vercel.app/leaderboard" alt="Leaderboard" width="49%" />
+<img src="https://image.thum.io/get/width/1300/crop/820/https://www.natedemoss.dev/papermarket/markets" alt="Markets" width="49%" />
+<img src="https://image.thum.io/get/width/1300/crop/820/https://www.natedemoss.dev/papermarket/leaderboard" alt="Leaderboard" width="49%" />
 
 </div>
 
@@ -34,7 +34,7 @@
 
 ---
 
-PaperMarket is a paper-trading prediction market platform built on live data from [Polymarket](https://polymarket.com). Every account starts with **$1,000 in play money** to trade on politics, crypto, sports, tech, and more. Markets sync every 10 minutes — probabilities are always real.
+PaperMarket is a paper-trading prediction market platform built on live data from [Polymarket](https://polymarket.com). Every account starts with **$1,000 in play money** to trade on politics, crypto, sports, tech, and more. Prices refresh from Polymarket whenever they are more than 10 minutes old.
 
 ---
 
@@ -42,7 +42,7 @@ PaperMarket is a paper-trading prediction market platform built on live data fro
 
 | | |
 |:--|:--|
-| **Live Markets** | Synced from Polymarket every 10 minutes across all categories |
+| **Live Markets** | Synced from Polymarket when prices are over 10 minutes old, across all categories |
 | **Paper Trading** | $1,000 free starting balance, no real money involved |
 | **Price Impact** | Each trade shifts the market probability in real time |
 | **Portfolio** | Track open positions, P&L, and full trade history |
@@ -61,7 +61,7 @@ PaperMarket is a paper-trading prediction market platform built on live data fro
 | Database | PostgreSQL |
 | Auth | JWT + Google OAuth 2.0 |
 | Data | Polymarket Gamma API |
-| Hosting | Vercel (web), Railway (API + database) |
+| Hosting | Vercel (web + API), Neon (database), see [HOSTING.md](HOSTING.md) |
 
 ---
 
@@ -107,11 +107,12 @@ docker exec papermarket-api node prisma/seed.js
 | `JWT_SECRET` | Secret used to sign JWT tokens |
 | `GOOGLE_CLIENT_ID` | Google OAuth app client ID |
 | `GOOGLE_CLIENT_SECRET` | Google OAuth app client secret |
-| `GOOGLE_CALLBACK_URL` | Absolute URL for the OAuth callback route |
-| `FRONTEND_URL` | Frontend origin (used for CORS and redirects) |
+| `GOOGLE_CALLBACK_URL` | OAuth callback URL (optional, defaults to `FRONTEND_URL` + `/api/auth/google/callback` in production) |
+| `FRONTEND_URL` | Public URL of the app, including any subpath |
+| `CRON_SECRET` | Token Vercel sends with the daily sync |
 | `ADMIN_EMAIL` | Email address for the admin account |
 | `ADMIN_PASSWORD` | Password for the admin account |
-| `POLYMARKET_SYNC_ENABLED` | Set to `true` to enable automatic market sync |
+| `POLYMARKET_SYNC_ENABLED` | Set to `true` to sync markets from Polymarket |
 
 ---
 

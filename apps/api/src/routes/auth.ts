@@ -14,8 +14,11 @@ export function registerAuthRoutes(prisma: PrismaClient) {
     const authService = new AuthService(prisma, new UserService(prisma))
 
     const googleEnabled = !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)
-    const GOOGLE_CALLBACK_URL = (process.env.GOOGLE_CALLBACK_URL ?? 'http://localhost:8080/api/auth/google/callback').trim()
     const FRONTEND = (process.env.FRONTEND_URL ?? 'http://localhost:3000').trim().replace(/\/$/, '')
+    const defaultCallback = process.env.NODE_ENV === 'production'
+        ? `${FRONTEND}/api/auth/google/callback`
+        : 'http://localhost:8080/api/auth/google/callback'
+    const GOOGLE_CALLBACK_URL = (process.env.GOOGLE_CALLBACK_URL ?? defaultCallback).trim()
 
     // POST /api/auth/register
     router.post(

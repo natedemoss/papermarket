@@ -1,4 +1,5 @@
 import { Component, ReactNode } from 'react'
+import { BASE_PATH } from '../lib/basePath'
 
 interface Props { children: ReactNode }
 interface State { error: Error | null }
@@ -20,7 +21,7 @@ export default class ErrorBoundary extends Component<Props, State> {
                         <button
                             onClick={() => {
                                 localStorage.removeItem('auth-storage')
-                                window.location.href = '/'
+                                window.location.href = `${BASE_PATH}/`
                             }}
                             className="px-4 py-2 bg-pm-blue hover:bg-blue-600 text-white text-sm font-semibold rounded-lg transition-colors"
                         >

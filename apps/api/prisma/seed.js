@@ -4,16 +4,18 @@ const bcrypt = require('bcrypt')
 const p = new PrismaClient()
 
 async function main() {
-    const adminPassword = process.env.ADMIN_PASSWORD || 'PaperAdmin2025!'
-    const hash = await bcrypt.hash(adminPassword, 10)
+    const email = process.env.ADMIN_EMAIL || 'admin@papermarket.com'
+    const password = process.env.ADMIN_PASSWORD
+    if (!password) throw new Error('Set ADMIN_PASSWORD before seeding')
+    const passwordHash = await bcrypt.hash(password, 10)
 
     const user = await p.user.upsert({
-        where: { email: 'admin@papermarket.com' },
-        update: { passwordHash: hash },
+        where: { email },
+        update: { passwordHash, isAdmin: true },
         create: {
-            email: 'admin@papermarket.com',
+            email,
             username: 'admin',
-            passwordHash: hash,
+            passwordHash,
             isAdmin: true,
             paperBalance: 10000,
         },
