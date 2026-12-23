@@ -94,7 +94,8 @@ export class PolymarketSyncService {
                 const offset = page * pageSize
                 const fetchLimit = Math.min(pageSize, this.limit - offset)
                 const response = await fetch(
-                    `${this.apiBase}/markets?active=true&closed=false&limit=${fetchLimit}&offset=${offset}&order=${order}&ascending=false`
+                    `${this.apiBase}/markets?active=true&closed=false&limit=${fetchLimit}&offset=${offset}&order=${order}&ascending=false`,
+                    { signal: AbortSignal.timeout(8000) }
                 )
                 if (!response.ok) throw new Error(`Polymarket API returned ${response.status}`)
                 const data = await response.json() as any

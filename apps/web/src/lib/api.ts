@@ -1,4 +1,5 @@
 import axios, { AxiosInstance, AxiosError } from 'axios'
+import { BASE_PATH } from './basePath'
 
 interface AuthToken {
     accessToken: string
@@ -125,7 +126,7 @@ class ApiClient {
                         // Refresh failed, clear auth
                         localStorage.removeItem('accessToken')
                         localStorage.removeItem('refreshToken')
-                        window.location.href = '/login'
+                        window.location.href = `${BASE_PATH}/login`
                     }
                 }
                 throw error
@@ -288,7 +289,7 @@ class ApiClient {
     }
 }
 
-export const apiClient = new ApiClient(import.meta.env.VITE_API_URL || '/api')
+export const apiClient = new ApiClient(`${BASE_PATH}/api`)
 
 export type {
     User,

@@ -1,3 +1,19 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "cd ../.. && npm install --legacy-peer-deps",
+  "buildCommand": "cd ../.. && npm run build:vercel",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.js": { "maxDuration": 30 }
+  },
+  "crons": [{ "path": "/api/cron/sync", "schedule": "0 12 * * *" }],
+  "redirects": [
+    { "source": "/((?!papermarket(?:/|$)|api(?:/|$)).*)", "destination": "/papermarket/$1", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/papermarket/api/(.*)", "destination": "/api" },
+    { "source": "/papermarket", "destination": "/papermarket/index.html" },
+    { "source": "/papermarket/(.*)", "destination": "/papermarket/index.html" }
+  ]
 }

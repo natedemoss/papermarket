@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useEffect } from 'react'
 import { useAuth } from './lib/store'
 import { apiClient } from './lib/api'
+import { BASE_PATH } from './lib/basePath'
 
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
@@ -35,7 +36,7 @@ export default function App() {
     }, [accessToken, setUser, setLoading])
 
     return (
-        <BrowserRouter>
+        <BrowserRouter basename={BASE_PATH || '/'}>
           <ErrorBoundary>
             <div className="min-h-screen bg-pm-bg text-pm-text">
                 <Header />

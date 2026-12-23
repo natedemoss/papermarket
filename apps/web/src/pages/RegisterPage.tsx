@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../lib/store'
 import { apiClient } from '../lib/api'
+import { BASE_PATH } from '../lib/basePath'
 import Logo from '../components/Logo'
 
 export default function RegisterPage() {
@@ -57,7 +58,7 @@ export default function RegisterPage() {
 
                     {/* Google sign-up */}
                     <a
-                        href={import.meta.env.VITE_GOOGLE_AUTH_URL ?? '/api/auth/google'}
+                        href={`${BASE_PATH}/api/auth/google`}
                         className="flex items-center justify-center gap-2.5 w-full py-2.5 bg-pm-surface border border-pm-border hover:border-pm-subtle rounded-lg text-sm font-medium text-pm-text transition-colors mb-4"
                     >
                         <svg className="w-4 h-4" viewBox="0 0 24 24">

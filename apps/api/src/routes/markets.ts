@@ -5,6 +5,7 @@ import { MarketService } from '../services/markets'
 import { asyncHandler } from '../middleware/errorHandler'
 import { authenticate, requireAdmin } from '../middleware/auth'
 import { validateRequest } from '../middleware/validateRequest'
+import { ensureFreshMarkets } from '../services/marketFreshness'
 import { createMarketSchema, resolveMarketSchema } from '../types/schemas'
 
 const commentSchema = z.object({
@@ -14,10 +15,12 @@ const commentSchema = z.object({
 export function registerMarketRoutes(prisma: PrismaClient) {
     const router = Router()
     const marketService = new MarketService(prisma)
+    const ensureFresh = ensureFreshMarkets(prisma)
 
     // GET /api/markets
     router.get(
         '/',
+        ensureFresh,
         asyncHandler(async (req: Request, res: Response) => {
             const { category, sort, resolved, overdue, withPositions } = req.query as any
             const markets = await marketService.getAll({ category, sort, resolved: resolved === 'true', overdue: overdue === 'true', withPositions: withPositions === 'true' })
@@ -28,6 +31,7 @@ export function registerMarketRoutes(prisma: PrismaClient) {
     // GET /api/markets/:id
     router.get(
         '/:id',
+        ensureFresh,
         asyncHandler(async (req: Request, res: Response) => {
             const market = await marketService.getById(req.params.id)
             res.json(market)

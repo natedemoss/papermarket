@@ -3,7 +3,7 @@
 
 generator client {
   provider      = "prisma-client-js"
-  binaryTargets = ["native", "debian-openssl-3.0.x"]
+  binaryTargets = ["native", "debian-openssl-3.0.x", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
@@ -118,6 +118,12 @@ model Comment {
 
   @@index([marketId])
   @@index([userId])
+}
+
+// One row per sync job. startedAt doubles as the lock for on-demand syncs.
+model SyncState {
+  id        String   @id
+  startedAt DateTime
 }
 
 model RefreshToken {

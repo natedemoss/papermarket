@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "concurrently \"npm run dev --workspace=apps/web\" \"npm run dev --workspace=apps/api\"",
     "build": "npm run build --workspace=apps/web && npm run build --workspace=apps/api",
+    "build:vercel": "npm run generate --workspace=apps/api && npm run build --workspace=apps/api && npm run build:vercel --workspace=apps/web",
+    "db:setup": "npm run setup --workspace=apps/api",
     "db:migrate": "npm run migrate --workspace=apps/api",
     "db:push": "npm run push --workspace=apps/api",
     "db:seed": "npm run seed --workspace=apps/api",
