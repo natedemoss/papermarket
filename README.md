@@ -3,8 +3,8 @@
 <img src="https://www.natedemoss.dev/papermarket/favicon.svg" alt="PaperMarket" width="72" />
 
 <h1>PaperMarket</h1>
-<h1>CURRENTLY DOWN DUE TO BACKEND SERVER COSTS</h1>
 <p>Trade on real-world events with free play money. No risk, pure strategy.</p>
+<p><strong>1,760 users before the move</strong></p>
 
 <p>
   <a href="https://www.natedemoss.dev/papermarket">
