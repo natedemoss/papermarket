@@ -8,8 +8,6 @@
 <p><strong>this is still super bugged bc i had to change backends, will fix when i get the chance :)</strong></p>
 <p>
   <a href="https://www.natedemoss.dev/papermarket">
-    <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwww.natedemoss.dev%2Fpapermarket%2Fapi%2Fstats&query=%24.userCount&label=live%20users&color=4ade80&style=flat-square" />
-  </a>
   <img src="https://img.shields.io/badge/data-polymarket-6366f1?style=flat-square" />
   <img src="https://img.shields.io/badge/frontend-vercel-black?style=flat-square&logo=vercel" />
   <img src="https://img.shields.io/badge/database-neon-7c3aed?style=flat-square" />
