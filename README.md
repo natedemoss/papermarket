@@ -5,7 +5,7 @@
 <h1>PaperMarket</h1>
 <p>Trade on real-world events with free play money. No risk, pure strategy.</p>
 <p><strong>1,760 users before the move</strong></p>
-
+<p><strong>this is still super bugged bc i had to change backends, will fix when i get the chance :)</strong></p>
 <p>
   <a href="https://www.natedemoss.dev/papermarket">
     <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwww.natedemoss.dev%2Fpapermarket%2Fapi%2Fstats&query=%24.userCount&label=live%20users&color=4ade80&style=flat-square" />
