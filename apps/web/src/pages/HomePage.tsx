@@ -223,8 +223,7 @@ function HeroOddsPanel({ markets, live }: { markets: { title: string; category: 
     )
 }
 
-function Hero({ markets, userCount, loadState }: { markets: Market[]; userCount: number | null; loadState: LoadState }) {
-    const animatedUsers = useCountUp(userCount ?? 0)
+function Hero({ markets, loadState }: { markets: Market[]; loadState: LoadState }) {
     const panelMarkets = markets.length >= 4
         ? markets.slice(0, 4).map(m => ({ id: m.id, title: m.title, category: m.category, yesProb: m.yesProb, volume: m.volume, imageUrl: m.imageUrl }))
         : PREVIEW_MARKETS
@@ -276,12 +275,6 @@ function Hero({ markets, userCount, loadState }: { markets: Market[]; userCount:
                             Browse markets
                         </Link>
                     </div>
-
-                    {userCount !== null && userCount > 0 && (
-                        <p className="text-pm-subtle text-xs mt-7 animate-fade-up-slow">
-                            <span className="font-tabular text-pm-text font-semibold">{animatedUsers.toLocaleString()}</span> traders signed up
-                        </p>
-                    )}
                 </div>
 
                 {/* Right: odds panel */}
@@ -700,7 +693,7 @@ export default function HomePage() {
 
             {!user && (
                 <>
-                    <Hero markets={markets} userCount={userCount} loadState={loadState} />
+                    <Hero markets={markets} loadState={loadState} />
                     <StatBand markets={markets} userCount={userCount} />
                 </>
             )}
